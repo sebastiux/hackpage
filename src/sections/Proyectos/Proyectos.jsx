@@ -4,29 +4,18 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProjectModal from '../../components/ProjectModal';
 import {
-  astonMartinLogoBlanco,
-  lamborghiniLogoBlanco,
-  yvesRocherBlanco
+  DKNYLogoBlanco,
+  OscarDeLaRentaLogoBlanco,
+  OnestaLogoBlanco,
+  GuessLogoBlanco
 } from '../../assets/images/logo';
 import {
-  astonMartinHALO1,
-  astonMartinHALO2,
-  astonMartinHALO3,
-  astonMartinHALO4,
-  astonMartinHALO5,
-  astonMartinHALO6,
-  astonMartinPortadaHALO,
-  lamborghiniHALO1,
-  lamborghiniHALO2,
-  lamborghiniHALO3,
-  lamborghiniHALO4,
-  lamborghiniHALO5,
-  lamborghiniHALO6,
-  lamborghiniPortadaHALO,
-  yvesRocherHALO1,
-  yvesRocherHALO2,
-  yvesRocherHALO3,
-  yvesRocherHALO4
+  DKNYHACK1,
+  DKNYPortadaHACK,
+  ODLRPortadaHack,
+  OSDLRHACK1,
+  OnestaHACK1,
+  OnestaHack2
 } from '../../assets/images/projects';
 import './Proyectos.scss';
 
@@ -38,55 +27,46 @@ const Proyectos = () => {
   const carouselRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const projects = [
     {
-      id: 'aston-martin',
-      name: 'Aston Martin',
-      logo: astonMartinLogoBlanco,
-      image: astonMartinPortadaHALO,
-      galleryImages: [
-        astonMartinHALO1,
-        astonMartinHALO2,
-        astonMartinHALO3,
-        astonMartinHALO4,
-        astonMartinHALO5,
-        astonMartinHALO6
-      ],
-      description: 'Colaboramos con Aston Martin en la creación de contenido audiovisual exclusivo para el lanzamiento de sus modelos de lujo, capturando la esencia británica y la elegancia atemporal de la marca.',
-      brandColor: '#003E2F'
-    },
-    {
-      id: 'lamborghini',
-      name: 'Lamborghini',
-      logo: lamborghiniLogoBlanco,
-      image: lamborghiniPortadaHALO,
-      galleryImages: [
-        lamborghiniHALO1,
-        lamborghiniHALO2,
-        lamborghiniHALO3,
-        lamborghiniHALO4,
-        lamborghiniHALO5,
-        lamborghiniHALO6
-      ],
-      description: 'Contenido audiovisual de ultra lujo para Lamborghini, capturando la exclusividad, el diseño italiano y la experiencia única de conducir estos súper deportivos.',
+      id: 'dkny',
+      name: 'DKNY',
+      logo: DKNYLogoBlanco,
+      image: DKNYPortadaHACK,
+      galleryImages: [DKNYPortadaHACK, DKNYHACK1],
+      description: 'Gestión integral de redes sociales para DKNY, creando contenido que refleja el espíritu urbano y moderno de Nueva York.',
       brandColor: '#000000'
     },
     {
-      id: 'yves-rocher',
-      name: 'Yves Rocher',
-      logo: yvesRocherBlanco,
-      image: yvesRocherHALO1,
-      galleryImages: [
-        yvesRocherHALO1,
-        yvesRocherHALO2,
-        yvesRocherHALO3,
-        yvesRocherHALO4
-      ],
-      description: 'Producción de contenido natural y fresco para Yves Rocher, comunicando los valores de belleza botánica y sustentabilidad de la marca francesa.',
-      brandColor: '#7FB539'
+      id: 'oscar-de-la-renta',
+      name: 'Oscar De La Renta',
+      logo: OscarDeLaRentaLogoBlanco,
+      image: ODLRPortadaHack,
+      galleryImages: [ODLRPortadaHack, OSDLRHACK1],
+      description: 'Estrategia digital de lujo para Oscar De La Renta, comunicando la elegancia y sofisticación de la marca.',
+      brandColor: '#D4AF37'
+    },
+    {
+      id: 'onesta',
+      name: 'Onesta',
+      logo: OnestaLogoBlanco,
+      image: OnestaHACK1,
+      galleryImages: [OnestaHACK1, OnestaHack2],
+      description: 'Community management y contenido digital para Onesta, construyendo una comunidad comprometida.',
+      brandColor: '#FF6B00'
     }
   ];
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -210,7 +190,6 @@ const Proyectos = () => {
           project={selectedProject}
           isOpen={isModalOpen}
           onClose={handleCloseModal}
-          isSimple={true}
         />
       )}
     </section>

@@ -2,73 +2,38 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLanguage } from '../../contexts/LanguageContext';
-import {
-  iconAftermovies,
-  iconAnimacion,
-  iconBrandedContent,
-  iconContenidoRedes,
-  iconFooh,
-  iconShootings,
-  iconTestimoniales,
-  iconTvSeries,
-  iconVideoclips
+import { 
+  iconRedesSociales, 
+  iconPublicidad, 
+  iconDesarrollo 
 } from '../../assets/images/icons';
 import './Servicios.scss';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Servicios = () => {
-  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const servicesRef = useRef([]);
 
   const services = [
     {
-      id: 'branded-content',
-      icon: iconBrandedContent,
-      title: 'BRANDED CONTENT'
+      id: 'redes-sociales',
+      icon: iconRedesSociales,
+      title: 'Redes Sociales',
+      description: 'Gestión integral de redes sociales, creación de contenido y estrategias de engagement.'
     },
     {
-      id: 'shootings',
-      icon: iconShootings,
-      title: 'SHOOTINGS FOTOGRÁFICO'
+      id: 'publicidad',
+      icon: iconPublicidad,
+      title: 'Publicidad',
+      description: 'Campañas publicitarias digitales, optimización de ROI y análisis de métricas.'
     },
     {
-      id: 'contenido-redes',
-      icon: iconContenidoRedes,
-      title: 'CONTENIDO REDES SOCIALES'
-    },
-    {
-      id: 'aftermovies',
-      icon: iconAftermovies,
-      title: 'AFTERMOVIES'
-    },
-    {
-      id: 'videoclips',
-      icon: iconVideoclips,
-      title: 'VIDEOCLIPS'
-    },
-    {
-      id: 'tv-series',
-      icon: iconTvSeries,
-      title: 'MOVIES/TV SERIES'
-    },
-    {
-      id: 'testimoniales',
-      icon: iconTestimoniales,
-      title: 'TESTIMONIALES'
-    },
-    {
-      id: 'animacion',
-      icon: iconAnimacion,
-      title: 'ANIMACIÓN'
-    },
-    {
-      id: 'fooh',
-      icon: iconFooh,
-      title: 'CGI/FOOH'
+      id: 'desarrollo',
+      icon: iconDesarrollo,
+      title: 'Desarrollo',
+      description: 'Desarrollo de plataformas digitales, aplicaciones y soluciones tecnológicas.'
     }
   ];
 
@@ -122,7 +87,7 @@ const Servicios = () => {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          stagger: 0.1,
+          stagger: 0.2,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -135,21 +100,19 @@ const Servicios = () => {
     return () => ctx.revert();
   }, []);
 
-return (
-  <section className="servicios" id="servicios" ref={sectionRef}>
-    <div className="container">
-      <div className="servicios__header">
-        <p className="servicios__subtitle">
-          NOS DEDICAMOS A CONTAR HISTORIAS A TRAVÉS DE LA PRODUCCIÓN Y EDICIÓN AUDIOVISUAL
-        </p>
-        <h2 className="servicios__title" ref={titleRef}>SERVICIOS</h2>
-        <div className="servicios__line"></div>
-      </div>
+  return (
+    <section className="servicios" id="servicios" ref={sectionRef}>
+      <div className="container">
+        <div className="servicios__header">
+          <p className="servicios__subtitle">
+            Nos dedicamos a amplificar y gestionar estrategias en los mejores ecosistemas digitales.
+          </p>
+          <h2 className="servicios__title" ref={titleRef}>SERVICIOS</h2>
+          <div className="servicios__line"></div>
+        </div>
 
-      <div className="servicios__grid">
-        {/* First row - 5 items */}
-        <div className="servicios__row servicios__row--first">
-          {services.slice(0, 5).map((service, index) => (
+        <div className="servicios__grid">
+          {services.map((service, index) => (
             <div
               key={service.id}
               ref={el => servicesRef.current[index] = el}
@@ -163,33 +126,13 @@ return (
                 />
               </div>
               <h3 className="servicios__service-title">{service.title}</h3>
-            </div>
-          ))}
-        </div>
-
-        {/* Second row - 4 items */}
-        <div className="servicios__row servicios__row--second">
-          {services.slice(5, 9).map((service, index) => (
-            <div
-              key={service.id}
-              ref={el => servicesRef.current[index + 5] = el}
-              className="servicios__service"
-            >
-              <div className="servicios__icon-wrapper">
-                <img 
-                  src={service.icon} 
-                  alt={service.title} 
-                  className="servicios__icon"
-                />
-              </div>
-              <h3 className="servicios__service-title">{service.title}</h3>
+              <p className="servicios__service-description">{service.description}</p>
             </div>
           ))}
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 export default Servicios;

@@ -16,7 +16,7 @@
     font-size: 1.8rem;
     font-weight: map-get($visby-weights, 'regular');
     letter-spacing: 0.05em;
-    text-transform: uppercase;
+    text-transform: none; // No uppercase para HACK
     margin-bottom: 3rem;
     color: $black;
     max-width: 900px;
@@ -43,49 +43,29 @@
     width: 100%;
     max-width: 1400px;
     height: 3px;
-    background-color: map-get($colors, 'halo');
+    background-color: map-get($colors, 'hack'); // Color HACK
     margin: 0 auto;
     transform-origin: center;
   }
 
   &__grid {
     display: flex;
-    flex-direction: column;
-    gap: 5rem;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8rem;
     max-width: 1200px;
     margin: 0 auto;
     margin-top: 8rem;
-  }
-
-  &__row {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 4rem;
-
-    &--first {
-      // First row with 5 items
-    }
-
-    &--second {
-      // Second row with 4 items - needs extra spacing to center
-      max-width: 80%; // This helps center the 4 items
-      margin: 0 auto;
-    }
 
     @include responsive(tablet) {
       flex-wrap: wrap;
-      gap: 3rem;
-      
-      &--second {
-        max-width: 100%;
-      }
+      gap: 5rem;
     }
 
     @include responsive(mobile) {
       flex-direction: column;
       align-items: center;
-      gap: 2.5rem;
+      gap: 4rem;
     }
   }
 
@@ -94,43 +74,68 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex: 0 0 auto;
-    width: 180px;
+    flex: 1;
+    max-width: 300px;
+    transition: transform $transition-base;
+
+    &:hover {
+      transform: translateY(-10px);
+      
+      .servicios__icon-wrapper {
+        background-color: map-get($colors, 'hack');
+      }
+
+      .servicios__icon {
+        filter: brightness(0) invert(1); // White icon on hover
+      }
+    }
 
     @include responsive(tablet) {
-      width: 150px;
+      max-width: 250px;
     }
 
     @include responsive(mobile) {
-      width: 200px;
+      max-width: 280px;
     }
   }
 
   &__icon-wrapper {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 1.5rem;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 2px solid $black;
+    transition: all $transition-base;
   }
 
   &__icon {
     width: 60px;
     height: 60px;
     object-fit: contain;
-    filter: brightness(0) saturate(100%); // Makes all icons pure black
-    opacity: 0.9;
+    filter: brightness(0) saturate(100%); // Makes icons black
+    transition: filter $transition-base;
   }
 
   &__service-title {
     font-family: $font-primary;
-    font-size: 1.4rem;
-    font-weight: map-get($visby-weights, 'regular');
+    font-size: 2rem;
+    font-weight: map-get($visby-weights, 'bold');
     color: $black;
     letter-spacing: 0.05em;
-    text-transform: uppercase;
+    margin-bottom: 1rem;
     line-height: 1.2;
-    text-align: center;
+  }
+
+  &__service-description {
+    font-family: $font-primary;
+    font-size: 1.4rem;
+    font-weight: map-get($visby-weights, 'regular');
+    color: $masala;
+    line-height: 1.6;
+    max-width: 250px;
   }
 }

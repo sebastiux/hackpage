@@ -1,26 +1,13 @@
-// src/assets/images/icons/index.js
-// Icon imports and exports
+// icons/index.js
 
-// Service Icons
-import iconAftermovies from './Aftermovies.png';
-import iconAnimacion from './Animacioon.png';
-import iconBrandedContent from './Branded content.png';
-import iconContenidoRedes from './Contenido Redes Sociales.png';
-import iconFooh from './FOOH.png';
-import iconShootings from './Shootingsfotografico.png';
-import iconTestimoniales from './Testimoniales.png';
-import iconTvSeries from './Tv Series.png';
-import iconVideoclips from './Videoclips.png';
+// Import all icons
+import iconDesarrollo from './Desarrollo.png';
+import iconPublicidad from './Publicidad.png';
+import iconRedesSociales from './Redes Sociales.png';
 
 // Export all icons
 export {
-  iconAftermovies,
-  iconAnimacion,
-  iconBrandedContent,
-  iconContenidoRedes,
-  iconFooh,
-  iconShootings,
-  iconTestimoniales,
-  iconTvSeries,
-  iconVideoclips
+  iconDesarrollo,
+  iconPublicidad,
+  iconRedesSociales
 };

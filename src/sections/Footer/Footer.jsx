@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { hgroupNegro } from '../../assets/images/logo';
+import { HgroupNegro} from '../../assets/images/logo';
 import './Footer.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -147,7 +147,7 @@ const Footer = () => {
     }
 
     // Create WhatsApp message
-    const message = `¡Hola H Group, me interesa colaborar con HALO!
+    const message = `¡Hola H Group, me interesa colaborar con HACK!
 
 Me gustaría ponerme en contacto con ustedes.
 
@@ -159,7 +159,7 @@ Me gustaría ponerme en contacto con ustedes.
 💬 *Mensaje:*
 ${formData.message}
 
-_Enviado desde el formulario de contacto de HALO`;
+_Enviado desde el formulario de contacto de HACK`;
 
     // Encode the message for URL
     const encodedMessage = encodeURIComponent(message);
@@ -272,7 +272,7 @@ _Enviado desde el formulario de contacto de HALO`;
 
             <div className="footer__info">
               <div className="footer__logo">
-                <img src={hgroupNegro} alt="H Group" />
+                <img src={HgroupNegro} alt="H Group" />
               </div>
               <button 
                 className="footer__address"

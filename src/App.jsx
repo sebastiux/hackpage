@@ -3,9 +3,9 @@ import React from 'react';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
-import Servicios from './sections/Servicios';
-import Proyectos from './sections/Proyectos';
-import Colaboraciones from './sections/Colaboraciones';
+import Servicios from './sections/Servicios/Servicios';
+import Plataformas from './sections/Plataformas/Plataformas';
+import Proyectos from './sections/Proyectos/Proyectos';
 import Footer from './sections/Footer';
 import './App.scss';
 
@@ -17,8 +17,8 @@ function App() {
         <main>
           <Hero />
           <Servicios />
+          <Plataformas />
           <Proyectos />
-          <Colaboraciones />
           <Footer />
         </main>
       </div>

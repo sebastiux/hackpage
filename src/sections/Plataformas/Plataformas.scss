@@ -1,0 +1,61 @@
+// src/sections/Plataformas/Plataformas.scss
+@import '../../styles/abstracts/variables';
+@import '../../styles/abstracts/mixins';
+
+.plataformas {
+  padding: 10rem 0;
+  background-color: $white;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 8rem;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: map-get($visby-weights, 'regular');
+    letter-spacing: 0.15em;
+    margin-bottom: 4rem;
+    color: $black;
+    padding: 1.5rem 4rem;
+    border: 2px solid $black;
+    border-radius: 50px;
+    display: inline-block;
+    text-transform: uppercase;
+  }
+
+  &__line {
+    width: 100%;
+    max-width: 1400px;
+    height: 3px;
+    background-color: map-get($colors, 'hack');
+    margin: 0 auto;
+    transform-origin: center;
+  }
+
+  &__content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    object-fit: contain;
+    border-radius: $radius-md;
+    
+    @include responsive(tablet) {
+      max-width: 100%;
+    }
+  }
+}
