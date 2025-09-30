@@ -116,8 +116,7 @@ const ProjectModal = ({ project, isOpen, onClose, isSimple = true }) => {
         <div className="project-modal__container">
           {/* Left side - Image Gallery */}
           <div 
-            className="project-modal__left"
-            style={{ backgroundColor: project.brandColor || '#E8D9EC' }}
+            div className="project-modal__left"
           >
             <div 
               className={`project-modal__images pattern-${distribution.pattern}`}

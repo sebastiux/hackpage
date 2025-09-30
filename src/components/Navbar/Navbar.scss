@@ -61,7 +61,7 @@
     &-item {
       a {
         font-family: $font-primary;
-        font-weight: map-get($visby-weights, 'regular');
+        font-weight: 380;
         font-size: 1.5rem;
         letter-spacing: 0.05em;
         cursor: pointer;
@@ -96,7 +96,7 @@
 
   &__lang-toggle {
     font-family: $font-primary;
-    font-weight: map-get($visby-weights, 'regular');
+    font-weight: 300;
     font-size: 1.4rem;
     background: none;
     border: 1px solid $black;

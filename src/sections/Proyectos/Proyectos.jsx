@@ -44,7 +44,7 @@ const Proyectos = () => {
       name: 'Oscar De La Renta',
       logo: OscarDeLaRentaLogoBlanco,
       image: ODLRPortadaHack,
-      galleryImages: [ODLRPortadaHack, OSDLRHACK1],
+      galleryImages: [ODLRPortadaHack],
       description: 'Estrategia digital de lujo para Oscar De La Renta, comunicando la elegancia y sofisticación de la marca.',
       brandColor: '#D4AF37'
     },
@@ -53,7 +53,7 @@ const Proyectos = () => {
       name: 'Onesta',
       logo: OnestaLogoBlanco,
       image: OnestaHACK1,
-      galleryImages: [OnestaHACK1, OnestaHack2],
+      galleryImages: [OnestaHACK1],
       description: 'Community management y contenido digital para Onesta, construyendo una comunidad comprometida.',
       brandColor: '#FF6B00'
     }

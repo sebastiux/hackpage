@@ -4,6 +4,11 @@ import { gsap } from 'gsap';
 import { HgroupNegro } from '../../assets/images/logo';
 import './Navbar.scss';
 
+ const handleLogoClick = () => {
+    // Abrir en nueva pestaña
+    window.open('https://hgroup.consulting/', '_blank', 'noopener,noreferrer');
+  };
+
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -22,11 +27,10 @@ const Navbar = () => {
       setIsMobileMenuOpen(false);
     }
   };
-
-  const handleLogoClick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+ const handleLogoClick = () => {
+    // Abrir en nueva pestaña
+    window.open('https://hgroup.consulting/', '_blank', 'noopener,noreferrer');
   };
-
   return (
     <nav className="navbar">
       <div className="navbar__container container">
